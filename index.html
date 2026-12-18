@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<script src="https://soukeikai.github.io/portal/gate.js" data-app="マニュアル"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>マニュアル</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ao:#1d5fa6; --ao-deep:#123f73; --ao-soft:#edf3fa; --grad:linear-gradient(145deg,#3a87d2 0%,#1d5fa6 55%,#154a86 100%);
+    --green:#1f7a43; --green-soft:#e5f3ea; --red:#a5382e; --red-soft:#fdeeed; --amber:#80560a; --amber-soft:#fbf2dc;
+    --ink:#1c2330; --muted:#5f6b7a; --line:#e6eaf0; --bg:#f4f6f9; --card:#fff; --ring:0 0 0 1px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic UI',sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:15px; }
+  button,input,select,textarea { font:inherit; color:inherit; }
+  button { background:none; border:none; cursor:pointer; text-align:left; }
+  a { color:var(--ao); }
+  :focus-visible { outline:2px solid var(--ao); outline-offset:2px; }
+  .trial { background:var(--amber-soft); color:var(--amber); font-size:13px; text-align:center; padding:6px 16px; }
+  header { background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:3; }
+  .head { max-width:1080px; margin:0 auto; padding:0 20px; display:flex; align-items:center; gap:24px; }
+  .head b { font-size:17px; white-space:nowrap; }
+  nav { display:flex; gap:4px; overflow-x:auto; }
+  nav a { padding:15px 12px 12px; text-decoration:none; color:var(--muted); font-weight:700; font-size:14px; white-space:nowrap; border-bottom:3px solid transparent; }
+  nav a.on { color:var(--ao); border-color:var(--ao); }
+  main { max-width:1080px; margin:0 auto; padding:24px 20px 72px; }
+  h1 { font-size:24px; letter-spacing:.03em; line-height:1.5; }
+  h2 { font-size:17px; margin:30px 0 10px; }
+  .lead { color:var(--muted); margin:4px 0 20px; }
+  .two { display:grid; grid-template-columns:290px minmax(0,1fr); gap:28px; align-items:start; }
+  .panel { background:var(--card); border-radius:18px; box-shadow:var(--ring); }
+  .doc { padding:26px 30px 34px; }
+  .search { width:100%; font-size:16px; padding:11px 14px; border:none; border-radius:12px; background:var(--card); box-shadow:var(--ring); margin-bottom:14px; }
+  .toc h3 { font-size:12px; color:var(--muted); margin:16px 6px 4px; letter-spacing:.06em; }
+  .toc a { display:block; padding:9px 12px; border-radius:10px; text-decoration:none; color:var(--ink); font-size:14px; line-height:1.5; }
+  .toc a:hover { background:#e9eef5; }
+  .toc a.on { background:var(--ao); color:#fff; font-weight:700; }
+  .steps { list-style:none; counter-reset:s; }
+  .steps li { counter-increment:s; position:relative; padding:7px 0 7px 40px; }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:8px; width:26px; height:26px; border-radius:50%; background:var(--ao-soft); color:var(--ao); font-weight:700; font-size:13px; display:grid; place-items:center; }
+  .doc ul { padding-left:1.3em; } .doc ul li { padding:3px 0; }
+  .tbd { margin-top:26px; background:var(--amber-soft); color:var(--amber); border-radius:14px; padding:14px 18px; font-size:14px; }
+  .tbd b { display:block; }
+  .backline { display:none; margin-bottom:12px; font-weight:700; color:var(--ao); padding:8px 0; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 18px; border-radius:12px; font-weight:700; font-size:14px; background:var(--card); box-shadow:inset 0 0 0 1.5px #cbd6e3; color:var(--ao); text-decoration:none; }
+  .btn.main { background:var(--ao); color:#fff; box-shadow:none; }
+  .btn.quiet { background:none; box-shadow:none; color:var(--muted); font-weight:500; padding:8px 10px; }
+  .btns { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .phase { padding:6px 22px 14px; margin-bottom:18px; }
+  .phase h2 { margin:16px 0 4px; }
+  .phase .when { color:var(--muted); font-size:13px; font-weight:400; margin-left:8px; }
+  /* 教える人 */
+  .seg { display:flex; background:#e6ebf1; border-radius:12px; padding:4px; margin-bottom:16px; } .seg button { flex:1; width:auto !important; text-align:center !important; padding:9px 6px !important; border-radius:9px !important; margin:0 !important; font-weight:700; font-size:14px; color:var(--muted); } .seg button[aria-pressed=true] { background:#fff; color:var(--ao); box-shadow:var(--ring); }
+  .itst { background:#eaeff5; border-radius:14px; padding:12px 18px; margin-bottom:14px; font-size:13px; } .itst b { display:block; font-size:14px; } .itst.late { background:var(--amber-soft); color:var(--amber); } .itst.ok { background:var(--green-soft); color:var(--green); }
+  .people button { width:100%; display:block; padding:14px 16px; border-radius:14px; }
+  .people button + button { margin-top:2px; }
+  .people button:hover { background:#f6f8fb; }
+  .people button.on { background:var(--ao-soft); }
+  .people .nm { font-weight:700; } .people .sub { font-size:12px; color:var(--muted); }
+  .people .panel { padding:6px; margin-bottom:12px; }
+  .chip { display:inline-block; font-size:12px; font-weight:700; padding:1px 9px; border-radius:99px; background:#eef1f5; color:var(--muted); white-space:nowrap; }
+  .chip.late { background:var(--red-soft); color:var(--red); } .chip.soon { background:var(--amber-soft); color:var(--amber); } .chip.ok { background:var(--green-soft); color:var(--green); }
+  .bar { height:6px; border-radius:9px; background:#e3e8ee; overflow:hidden; margin:10px 0 18px; } .bar i { display:block; height:100%; background:var(--green); }
+  .alert { background:var(--red-soft); color:var(--red); border-radius:14px; padding:12px 18px; margin-bottom:14px; }
+  .alert b { display:block; } .alert button { color:inherit; text-decoration:underline; padding:4px 0; display:block; text-align:left; }
+  .next { background:var(--card); border-radius:18px; box-shadow:0 0 0 2px var(--ao); padding:18px 22px 20px; margin-bottom:22px; }
+  .next small { color:var(--ao); font-weight:700; font-size:13px; } .next .t { font-size:19px; font-weight:700; line-height:1.5; } .next p { color:var(--muted); margin:2px 0 14px; }
+  .item { display:flex; gap:14px; padding:13px 0; align-items:flex-start; scroll-margin-top:90px; }
+  .item + .item { border-top:1px solid var(--line); }
+  .ck { width:30px; height:30px; border-radius:9px; border:2px solid #aab6c4; flex:none; display:grid; place-items:center; color:#fff; font-weight:700; position:relative; }
+  .ck::after { content:''; position:absolute; inset:-9px; }
+  .ck[aria-checked=true] { background:var(--green); border-color:var(--green); }
+  .item .tx { flex:1; min-width:0; } .item .t { font-weight:700; line-height:1.55; } .item .h { color:var(--muted); font-size:13px; }
+  .item.done .t,.item.skip .t { color:var(--muted); font-weight:500; } .item.skip .t { text-decoration:line-through; }
+  .item .mini { font-size:13px; display:flex; gap:16px; flex-wrap:wrap; } .item .mini > * { padding:5px 0; color:var(--ao); }
+  .item .mini .q { color:var(--muted); }
+  form { display:grid; gap:12px; } form label { font-size:13px; font-weight:700; display:grid; gap:4px; }
+  form input,form select { font-size:16px; font-weight:400; padding:10px 12px; border-radius:10px; border:1.5px solid #cbd6e3; background:#fff; width:100%; min-width:0; }
+  dialog { border:none; border-radius:18px; padding:24px; width:min(92vw,420px); margin:auto; box-shadow:0 20px 48px rgba(16,24,40,.25); } dialog::backdrop { background:rgba(16,24,40,.35); } dialog h2 { margin:0 0 12px; }
+  .hint { font-size:13px; color:var(--muted); } textarea { font-size:16px; padding:10px 12px; border-radius:10px; border:1.5px solid #cbd6e3; width:100%; resize:vertical; font-weight:400; }
+  .btn.danger { background:var(--red); color:#fff; box-shadow:none; } .ck:disabled { opacity:.45; cursor:default; } .save { font-size:13px; color:var(--muted); min-height:24px; } .save.ng { color:var(--red); background:var(--red-soft); border-radius:12px; padding:8px 14px; margin-bottom:12px; } .save button { text-decoration:underline; font-weight:700; padding:6px; }
+  .memo { background:var(--card); box-shadow:var(--ring); border-radius:14px; padding:12px 18px; margin-bottom:14px; font-size:14px; } .memo b { display:block; font-size:12px; color:var(--muted); }
+  .box { max-width:520px; margin:40px auto; text-align:center; padding:30px; }
+  .err { color:var(--red); font-size:13px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#1c2330; color:#fff; padding:10px 18px; border-radius:12px; font-size:14px; opacity:0; pointer-events:none; transition:.2s; z-index:9; } .toast.on { opacity:1; }
+  @media (max-width:760px) {
+    .head { display:block; padding:8px 12px 0; } .head b { display:none; } nav a { padding:10px 10px; font-size:14px; }
+    main { padding:18px 16px 60px; } .two { grid-template-columns:minmax(0,1fr); gap:14px; } .doc { padding:20px 18px 26px; } .phase { padding:4px 16px 10px; }
+    .two.detail > :first-child { display:none; } .two:not(.detail) > :last-child { display:none; } .backline { display:block; }
+  }
+</style>
+</head>
+<body>
+<div class="trial" id="trial" hidden>見本です。入れたものは保存されません</div>
+<header><div class="head"><b>マニュアル</b><nav id="nav"></nav></div></header>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== マニュアルの中身。GitHub に置くので誰でも読める。外に見せてよいことだけを書く ===== */
+const DOCS = [
+  { id:'portal', g:'ポータル', t:'ポータルに入る', lead:'法人で使うアプリの入口です。ログインは1回で、ほかのアプリにもそのまま入れます。',
+    steps:['スマホかPCで https://soukeikai.github.io/portal/ を開く','「Googleでログイン」を押し、法人で配られたアカウントを選ぶ','自分の名前であいさつが出たら完了'],
+    tips:['次から早く開けるように、ブラウザのメニューの「ホーム画面に追加」を押しておく','みんなで使うPCやタブレットでは、使い終わったら右上の丸いマーク →「ログアウト」'],
+    trouble:['「名簿に載っていません」：自分のGoogleアカウントで入っていないか確かめる。法人のアカウントなら、名簿にまだ載っていないかもしれないので、教える人に伝える','名簿に載せてから入れるようになるまで、最大5分かかる'] },
+  { id:'portal-use', g:'ポータル', t:'アプリを探して開く', lead:'「事業所から」と「業務・プロジェクトから」、どちらから入っても同じアプリが開きます。',
+    steps:['場所で探すなら「事業所から」、仕事の種類で探すなら「業務・プロジェクトから」を押す','「業務・プロジェクトから」では、「弁当」などのことばでも探せる','アプリの名前を押して開く'],
+    tips:['「試作中」は、使いながら直している段階。使いにくい所は遠慮なく伝えてください','「準備中」は、まだ開けません','よく開くアプリは、最初の画面に自動で出ます'] },
+  { id:'google-login', g:'Google', t:'Googleアカウントで入る', lead:'法人で配られたアカウントは、ポータルやドライブに入るための鍵です。',
+    steps:['IT担当が作った、自分のアカウントを受け取る','スマホやPCのGoogleのログイン画面で、アカウントとパスワードを入れる','右上の丸いマークを押し、法人のアカウントになっているか見る'],
+    tips:['自分用のアカウントも入っているときは、右上の丸いマークから切り替える','パスワードをチャットやメモ帳に書かない。ほかの人と使い回さない'],
+    trouble:['電話番号の確認などで進めなくなったら、何度もためさずに教える人へ伝える'] },
+  { id:'drive', g:'Google', t:'共有ドライブを使う', lead:'仕事の書類を、みんなで同じ場所に置くための棚です。',
+    steps:['https://drive.google.com を開く','左の「共有ドライブ」を押す','自分の事業所の共有ドライブやフォルダを開く','探すときは、上の検索の欄に書類の名前を入れる'],
+    tips:['法人の書類は共有ドライブに置く。マイドライブやデスクトップには置かない','共有ドライブのファイルは、みんなの本物。消す・動かす前に、ほかの人が使っていないか確かめる'],
+    trouble:['「共有ドライブ」に何も出ない：法人のアカウントになっているか確かめる。なっていれば、まだメンバーに入っていないので教える人へ','まちがえて消した：すぐに伝える。共有ドライブのゴミ箱に残っている間（30日）は戻せる'] },
+  { id:'slack-join', g:'Slack', t:'Slackに入る', lead:'お知らせや相談をする場所です。',
+    steps:['法人のアカウントに届いた、Slackの招待メールを開く','「参加する」を押し、案内どおりに進める','名前を、だれか分かる名前にする','スマホにSlackアプリを入れて、同じアカウントで入る'],
+    trouble:['招待メールが見つからない：迷惑メールも見る。なければ、教える人に送り直してもらう'] },
+  { id:'slack-use', g:'Slack', t:'Slackでやりとりする', lead:'短く、用件から。あいさつ文はなくて大丈夫です。',
+    steps:['用件に合うチャンネルを開く','見てほしい人がいるときは「@名前」をつけて書く','返事は、その投稿の「スレッドで返信する」から書く','読んだことを伝えるだけなら、絵文字を1つ押す'],
+    tips:['休みの日や夜は、通知を止めてよい。自分の丸いマーク →「通知を一時停止する」','利用者の病状や家族のことなど、個人の情報は書かない'],
+    trouble:['ITのことで困ったら、SlackのITヘルプのチャンネルに書く。画面の写真があると早い。写真に個人の情報が写らないよう気をつける'] },
+  { id:'ai-start', g:'AI', t:'AIに手伝ってもらう', lead:'文章の下書き、要約、アイデア出しが得意です。最後に決めるのは人です。',
+    steps:['何を作りたいか、だれが読むかを書く','材料（メモや条件）を渡す','出てきたものを読み、ちがう所を伝えて直してもらう','数字・日付・制度のことは、元の資料で確かめてから使う'],
+    tips:['頼み方の例：「レクのお知らせを作って。読むのは利用者さん。やさしい言葉で150字くらい。日時は10日の10時」'] },
+  { id:'ai-safe', g:'AI', t:'AIに入れないもの', lead:'使ってよいAIときまりが決まるまでは、これを守ってください。',
+    list:['利用者・職員の名前、住所、生年月日、写真','病気や支援の記録、家族のこと','パスワードや、口座・カードの番号','外に出していない契約やお金の資料'],
+    tips:['「名前だけ消せば大丈夫」とはかぎりません。組み合わせるとだれか分かる内容も入れない','迷ったら入れずに、先に聞く'] },
+  { id:'safe', g:'こまったとき', t:'スマホをなくした・変なメールが来た', lead:'しかられることより、早く伝えることのほうが大事です。',
+    steps:['気づいたら、すぐに教える人か上司に伝える（電話でよい）','変なメールは、リンクも添付も開かない','パスワードを入れてしまったら、入れたことをそのまま伝える。すぐ変えれば防げることが多い'] },
+];
+const doc = id => DOCS.find(d => d.id === id);
+
+/* ===== 受け入れの手順。day=入職日から何日め（マイナスは入職前） need=先に終わらせるもの me=本人のページにも出す ===== */
+const PH = [['pre','入職の前','準備はIT担当がまとめてします'],['d0','初日','いっしょに画面を見ながら'],['w1','1週間まで','少しずつ使ってみる'],['m1','1か月まで','困っていないか聞く']];
+const ITEMS = [
+  { id:'tell',  p:'pre', day:-14, t:'新しい人のことを、IT担当に伝える', h:'「人を足す」で足すと、IT担当の画面に出る' },
+  { id:'acct',  p:'pre', by:'it', day:-7, need:['tell'], t:'Googleアカウントを作る', h:'できたら本人に渡す準備をする。パスワードはここに書かない' },
+  { id:'list', p:'pre', by:'it', day:-5, need:['acct'], t:'職員名簿に載せる', h:'氏名・アカウント・所属・在籍状況を入れる。「在籍」になるとポータルに入れる（反映まで最大5分）' },
+  { id:'slack', p:'pre', by:'it', day:-3, need:['acct'], t:'Slackに招待する', h:'法人のアカウントあてに送る。事業所のチャンネルにも入れる' },
+  { id:'drive', p:'pre', by:'it', day:-3, need:['acct'], t:'共有ドライブのメンバーに足す', h:'共有ドライブを右クリック →「メンバーを管理」。仕事に要るものだけ。できるのは、そのドライブの管理者' },
+  { id:'login', p:'d0', day:0, need:['acct'], t:'Googleアカウントで入る', me:1, m:'google-login', h:'本人のスマホかPCで、いっしょに確かめる' },
+  { id:'portal',p:'d0', day:0, need:['list','login'], t:'ポータルを開いて、ホーム画面に追加する', me:1, m:'portal', h:'自分の名前と所属が合っているか見る' },
+  { id:'sjoin', p:'d0', day:0, need:['slack','login'], t:'Slackに入る', me:1, m:'slack-join', h:'スマホの通知も確かめる' },
+  { id:'dopen', p:'d0', day:0, need:['drive','login'], t:'共有ドライブを開く', me:1, m:'drive', h:'事業所のフォルダが見えるか確かめる' },
+  { id:'safe',  p:'d0', day:0, t:'困ったときの伝え方を知る', me:1, m:'safe', h:'スマホをなくしたとき、変なメールが来たとき' },
+  { id:'sendm', p:'w1', day:7, need:['sjoin'], t:'Slackで返信してみる', me:1, m:'slack-use', h:'スレッドと絵文字を使ってみる' },
+  { id:'apps',  p:'w1', day:7, need:['portal'], t:'仕事で使うアプリを開いてみる', me:1, m:'portal-use', h:'お弁当注文と、事業所のアプリ' },
+  { id:'ai',    p:'w1', day:7, t:'AIに入れないものを知る', me:1, m:'ai-safe', h:'使い始める前に、いっしょに読む' },
+  { id:'talk',  p:'m1', day:30, t:'困っていることを聞く', me:1, h:'使えているかの評価ではなく、仕組みの直す所を見つけるために' },
+  { id:'perm',  p:'m1', day:30, need:['drive'], t:'見られる範囲を見直す', h:'足りない共有ドライブ、要らない共有ドライブがないか。変えるときはIT担当に伝える' },
+];
+const FACS = { kale:'ケール', sava:'サヴァ', lavie:'ラヴィ', voyage:'ボヤージュ', bonheur:'ボヌール', gh:'グループホーム', camarade:'カマラド', soumu:'総務経理' };
+
+/* ===== 保存：受付係（Apps Script）を通して、共有ドライブへ。見本（demo）のときは、この画面の中だけ ===== */
+const SRV_URL = 'https://script.google.com/macros/s/AKfycby-GKMQNDfAhiKwGvZmkKFxVWyY2VZhyoz6G7RDJYv7SHVDiUGyXzR7L8osWnA47fEe/exec';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY = 864e5;
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const toD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const add = (s, n) => { const d = toD(s); d.setDate(d.getDate() + n); return ymd(d); };
+const today = () => ymd(new Date());
+const gap = s => Math.round((toD(s) - toD(today())) / DAY);
+const jd = s => { const d = toD(s); return `${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`; };
+const newId = h => h + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+let tt; function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 2800); }
+
+let P = [], me = null, staff = {}, demo = false, phase = 'none', failText = '';   // phase: none / loading / ready / failed
+const queue = []; let sending = false, saveNg = '';
+const WHY = { no_token:'ログインが切れました。画面を開き直して、ログインしてください', bad_token:'ログインを確かめられませんでした。画面を開き直してください', not_listed:'職員名簿に見つかりませんでした', inactive:'名簿で「在籍」になっていません',
+  busy:'ほかの人が保存中です', server_error:'保存の係でエラーが出ました', not_allowed:'この操作はできません', not_found:'この人の記録が見つかりません。消されたか、見られる人が変わったかもしれません', wait:'先に終わらせるものがあります', bad_teacher:'教える人を選び直してください', bad_input:'入力を確かめてください', net:'ネットにつながっていないようです' };
+const RETRY = ['no_token','bad_token','busy','server_error','net'];
+async function call(body) {
+  const credential = window.SoukeikaiGate?.credential();
+  if (!credential) return { ok:false, reason:'no_token' };
+  try { const r = await fetch(SRV_URL, { method:'POST', body:JSON.stringify({ ...body, credential }) }); return r.ok ? await r.json() : { ok:false, reason:'server_error' }; }
+  catch (_) { return { ok:false, reason:'net' }; }
+}
+function take(r) { if (!r.people || queue.length) return; P = r.people; me = r.me; staff = r.staff || {}; if (!me.it) role = 'teach'; }
+async function start() {
+  if (phase === 'loading' || phase === 'ready') return;
+  phase = 'loading';
+  const u = await window.SoukeikaiGate.ready;
+  demo = !!u.demo || new URLSearchParams(location.search).get('demo') === '1';
+  if (demo) { me = { name:'見本', see:true, it:true, add:Object.keys(FACS) }; staff = Object.fromEntries(Object.keys(FACS).map(f => [f, [{ k:'a', n:'教える 一郎' }, { k:'b', n:'教える 花子' }]])); P = samples(); phase = 'ready'; }
+  else if (!SRV_URL) { phase = 'failed'; failText = 'チェックリストは準備中です'; }
+  else { const r = await call({ action:'load' }); if (r.ok) { take(r); phase = 'ready'; } else { phase = 'failed'; failText = WHY[r.reason] || WHY.server_error; } }
+  $('trial').hidden = !demo;
+  render();
+}
+async function poll() {   // ほかの人の変更を受け取る。入力中や保存中は待つ
+  if (phase !== 'ready' || demo || sending || queue.length || $('dlg').open || document.visibilityState !== 'visible' || !location.hash.startsWith('#/check')) return;
+  const r = await call({ action:'load' });
+  if (r.ok && !queue.length && !$('dlg').open) { const was = JSON.stringify([P, me]); take(r); if (JSON.stringify([P, me]) !== was) redraw(); }
+}
+setInterval(poll, 60000); document.addEventListener('visibilitychange', poll);
+addEventListener('beforeunload', e => { if (queue.length) { e.preventDefault(); e.returnValue = ''; } });
+function send(op) { if (demo) return redraw(); queue.push(op); redraw(); flush(); }
+async function flush() {
+  if (sending) return; sending = true; saveNg = ''; redraw();
+  while (queue.length) {
+    const r = await call(queue[0]);
+    if (!r.ok && RETRY.includes(r.reason)) { saveNg = WHY[r.reason]; break; }
+    queue.shift();
+    if (!r.ok) { toast(WHY[r.reason] || WHY.server_error); if (!r.people) { queue.length = 0; const l = await call({ action:'load' }); if (l.ok) take(l); } }
+    take(r);
+  }
+  sending = false; redraw();
+}
+function redraw() { if ($('dlg').open || !location.hash.startsWith('#/check')) return; const y = scrollY; render(); scrollTo(0, y); }
+const samples = () => { const t = today(), can = { teach:true, edit:true, remove:true }, done = a => Object.fromEntries(a.map(i => [i, { s:'done', on:t, by:'見本' }]));
+  return [
+    { id:'sample1', nm:'見本 はな', fac:'sava', start:add(t,-2), who:{ k:'a', n:'教える 一郎' }, note:'', st:done(['tell','acct','list','slack','login','portal']), extra:[], can },
+    { id:'sample2', nm:'見本 そら', fac:'voyage', start:add(t,6), who:{ k:'b', n:'教える 花子' }, note:'使う共有ドライブ：ボヤージュ', st:done(['tell','acct']), extra:[], can },
+    { id:'sample3', nm:'見本 うみ', fac:'kale', start:add(t,-20), who:{ k:'a', n:'教える 一郎' }, note:'', st:done(ITEMS.filter(i => i.p !== 'm1').map(i => i.id)), extra:[], can },
+  ]; };
+
+/* ===== 進みぐあい ===== */
+const itemsOf = p => [...ITEMS, ...p.extra.map(x => ({ ...x, p:'ex' }))].map(i => ({ ...i, due: i.due || add(p.start, i.day) }));
+let role = localStorage.getItem('manual-role') || '';   // どちらのチェックリストを見るか（この端末の好みだけ）
+const roleOf = i => i.by || 'teach', ROLE = { teach:'教える人', it:'IT担当' };
+function setRole(r) { role = r; localStorage.setItem('manual-role', r); render(); }
+function look(p, who = role) {
+  const every = itemsOf(p), closed = id => !!p.st[id];
+  const order = (a, b) => a.due < b.due ? -1 : a.due > b.due ? 1 : 0;
+  const todo = every.filter(i => !closed(i.id)).map(i => ({ ...i, wait: (i.need || []).filter(n => !closed(n)).map(n => ITEMS.find(x => x.id === n)) }));
+  const all = every.filter(i => roleOf(i) === who), open = todo.filter(i => roleOf(i) === who), isLate = i => gap(i.due) < 0;
+  return { all, open, late: open.filter(isLate).sort(order), next: open.filter(i => !i.wait.length).sort(order)[0], n: all.length - open.length,
+    other: todo.filter(i => roleOf(i) !== who).sort(order), otherLate: todo.filter(i => roleOf(i) !== who && isLate(i)).sort(order) };
+}
+function dueChip(i) { const g = gap(i.due);
+  if (g < 0) return `<span class="chip late">まだです・${-g}日すぎ</span>`;
+  if (g === 0) return '<span class="chip soon">今日まで</span>';
+  return `<span class="chip ${g <= 3 ? 'soon' : ''}">${jd(i.due)}まで</span>`; }
+
+/* ===== 画面 ===== */
+const NAV = [['it','IT・アプリ'],['new','新しく入った方へ'],['check','チェックリスト']];
+function render() {
+  const [k = 'it', id] = (location.hash.slice(2) || 'it').split('/');
+  const tab = NAV.some(n => n[0] === k) ? k : 'it';
+  $('nav').innerHTML = NAV.map(([a, n]) => `<a href="#/${a}" class="${a === tab ? 'on' : ''}" ${a === tab ? 'aria-current="page"' : ''}>${n}</a>`).join('');
+  ({ it: viewIt, new: viewNew, check: viewCheck })[tab](id);
+}
+let q = '';
+function tocHtml(cur) {
+  const w = q.trim().toLowerCase(), hit = DOCS.filter(d => !w || JSON.stringify(d).toLowerCase().includes(w));
+  return [...new Set(hit.map(d => d.g))].map(g => `<h3>${g}</h3>` + hit.filter(d => d.g === g).map(d => `<a href="#/it/${d.id}" class="${d.id === cur ? 'on' : ''}">${d.t}</a>`).join('')).join('')
+    || '<p class="lead" style="margin:16px 6px">見つかりませんでした。ことばを変えるか、教える人に聞いてください。</p>';
+}
+const linkify = s => esc(s).replace(/https:\/\/[^\s]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+const ul = (a, h) => a ? `<h2>${h}</h2><ul>${a.map(x => `<li>${linkify(x)}</li>`).join('')}</ul>` : '';
+function viewIt(id) {
+  const d = doc(id) || DOCS[0];
+  $('app').innerHTML = `<div class="two ${doc(id) ? 'detail' : ''}"><div><input class="search" id="q" type="search" placeholder="例：ログイン、招待、なくした" aria-label="マニュアルを探す" value="${esc(q)}"><div class="toc" id="toc">${tocHtml(d.id)}</div></div>
+    <article class="panel doc"><button class="backline" onclick="location.hash='#/it'">← 一覧へ</button><h1>${d.t}</h1><p class="lead">${d.lead}</p>
+    ${d.steps ? `<h2>やり方</h2><ol class="steps">${d.steps.map(s => `<li>${linkify(s)}</li>`).join('')}</ol>` : ''}
+    ${ul(d.list, '入れないもの')}${ul(d.tips, '知っておくと安心')}${ul(d.trouble, 'うまくいかないとき')}</article></div>`;
+  $('q').oninput = e => { q = e.target.value; $('toc').innerHTML = tocHtml(doc(id) ? id : ''); };
+}
+function viewNew() {
+  $('app').innerHTML = `<h1>ようこそ、蒼渓会へ</h1><p class="lead">最初の1か月で使えるようになるものを、順番に並べました。全部を一度に覚えなくて大丈夫です。</p>` +
+    PH.filter(p => p[0] !== 'pre').map(([k, n, s]) => `<section class="panel phase"><h2>${n}<span class="when">${s}</span></h2>${ITEMS.filter(i => i.p === k && i.me).map(i => `<div class="item"><div class="tx"><div class="t">${i.id === 'talk' ? '困っていることを話す' : i.t}</div>${i.m ? `<div class="mini"><a href="#/it/${i.m}">やり方を見る</a></div>` : '<div class="h">教える人が聞きに来ます。待たずに、いつ話しても大丈夫です</div>'}</div></div>`).join('')}</section>`).join('') +
+    '<div class="tbd"><b>これから足すページ（準備中）</b>・法人と事業所のこと<br>・1日の流れ、休みの連絡のしかた<br>・利用者さんとの関わりで大切にしていること</div>';
+}
+function viewCheck(id) {
+  const box = (t, x = '') => $('app').innerHTML = `<div class="panel box" role="status"><p>${t}</p>${x}</div>`;
+  if (phase === 'none' || phase === 'loading') { start(); if (phase !== 'ready') return box('チェックリストを読みこんでいます…'); }
+  if (phase === 'failed') return box(esc(failText), `<button class="btn" style="margin-top:14px" onclick="phase='none';render()">もう一度読みこむ</button>`);
+  if (!me.see) return box('<b>チェックリストは、教える人・施設長・IT担当・管理者が使います</b><br>教える人に選ばれると、ここに出ます。やり方は「IT・アプリ」を見てください。');
+  if (!ROLE[role]) role = me.it ? 'it' : 'teach';
+  const rows = P.map(p => ({ p, v: look(p) })).sort((a, b) => b.v.late.length - a.v.late.length || (a.p.start < b.p.start ? -1 : 1));
+  const sel = rows.find(r => r.p.id === id) || rows[0], late = rows.filter(r => r.v.late.length).length;
+  const list = rows.map(({ p, v }) => `<button class="${sel.p.id === p.id ? 'on' : ''}" onclick="location.hash='#/check/${p.id}'"><div class="nm">${esc(p.nm)} ${v.late.length ? `<span class="chip late">まだが${v.late.length}つ</span>` : v.open.length ? '' : '<span class="chip ok">完了</span>'}</div><div class="sub">${FACS[p.fac]}・${jd(p.start)}入職・${v.n}/${v.all.length}</div></button>`).join('');
+  $('app').innerHTML = `<div class="two ${id && rows.some(r => r.p.id === id) ? 'detail' : ''}"><div class="people">${me.it ? `<div class="seg" role="group" aria-label="どちらのチェックリストを見るか">${Object.entries(ROLE).map(([k, n]) => `<button aria-pressed="${k === role}" onclick="setRole('${k}')">${n}</button>`).join('')}</div>` : ''}<h1 style="font-size:20px">新しく入った人</h1><p class="lead" style="margin-bottom:12px">${late ? `${late}人に、まだのことがあります` : `${ROLE[role]}の遅れはありません`}</p>${P.length ? `<div class="panel">${list}</div>` : ''}${me.add.length ? '<button class="btn" onclick="openAdd()">＋ 人を足す</button>' : ''}</div><div>${sel ? person(sel.p, sel.v) : '<p class="lead">いま受け入れ中の人はいません。</p>'}</div></div>`;
+}
+function person(p, v) {
+  const x = v.next;
+  return `<button class="backline" onclick="location.hash='#/check'">← 一覧へ</button><h1>${esc(p.nm)}さん</h1><p style="color:var(--muted)">${FACS[p.fac]}・${jd(p.start)}入職・教える人：${esc(p.who?.n || '未定')}</p>
+  <div class="save ${saveNg ? 'ng' : ''}" role="status">${saveNg ? `まだ保存できていません。${esc(saveNg)}<button onclick="flush()">もう一度保存する</button>` : queue.length ? '保存しています…' : ''}</div>
+  <div class="bar" role="img" aria-label="${v.all.length}のうち${v.n}まで完了"><i style="width:${v.n / v.all.length * 100}%"></i></div>
+  ${v.late.length ? `<div class="alert"><b>これがまだです</b>${v.late.map(i => `<button onclick="jump('${i.id}')">${esc(i.t)}（${jd(i.due)}まで）</button>`).join('')}</div>` : ''}
+  ${p.note ? `<div class="memo"><b>IT担当への伝言</b>${esc(p.note)}</div>` : ''}${role === 'teach' ? itState(p, v) : ''}
+  ${x ? `<div class="next"><small>つぎはこれ</small><div class="t">${esc(x.t)}</div><p>${esc(x.h || '')}</p><div class="btns">${mayMark(p, x) ? `<button class="btn main" onclick="mark('${p.id}','${x.id}','done')">できた</button>` : ''}${x.m ? `<a class="btn" href="#/it/${x.m}">やり方を見る</a>` : ''}${dueChip(x)}</div></div>` : v.open.length ? `<div class="next"><small>いまは待ち</small><div class="t">${ROLE[role === 'it' ? 'teach' : 'it']}の「${esc(v.open[0].wait.find(w => roleOf(w) !== role)?.t || '')}」が終わるのを待っています</div></div>` : '<div class="next"><small>全部おわりました</small><div class="t">おつかれさまでした</div></div>'}
+  ${[...PH, ['ex','この人だけの項目','']].map(([k, n, s]) => { const L = v.all.filter(i => i.p === k); return L.length ? `<section class="panel phase"><h2>${n}<span class="when">${s}</span></h2>${L.map(i => row(p, v, i)).join('')}</section>` : ''; }).join('')}
+  <div class="btns">${role === 'teach' && p.can.teach ? `<button class="btn" onclick="openExtra('${p.id}')">＋ この人だけの項目を足す</button>` : ''}${p.can.edit ? `<button class="btn quiet" onclick="openAdd('${p.id}')">名前・入職日を直す</button>` : ''}${p.can.remove ? `<button class="btn quiet" onclick="openRemove('${p.id}')">記録を消す</button>` : ''}</div>`;
+}
+function itState(p, v) {
+  const n = ITEMS.filter(i => i.by === 'it').length, left = v.other.length;
+  if (!left) return '<div class="itst ok"><b>IT担当の準備：完了</b></div>';
+  return `<div class="itst ${v.otherLate.length ? 'late' : ''}"><b>IT担当の準備：${n - left}/${n}${v.otherLate.length ? '（おくれています）' : ''}</b>まだのもの：${v.other.map(i => `${esc(i.t)}（${jd(i.due)}まで）`).join('、')}</div>`;
+}
+function row(p, v, i) {
+  const s = p.st[i.id], o = v.open.find(x => x.id === i.id);
+  return `<div class="item ${s ? s.s : ''}" id="i-${i.id}"><button class="ck" role="checkbox" aria-checked="${s?.s === 'done'}" aria-label="${esc(i.t)}" ${mayMark(p, i) ? '' : 'disabled'} onclick="mark('${p.id}','${i.id}','done')">${s?.s === 'done' ? '✓' : s ? '<span style="color:#5f6b7a">−</span>' : ''}</button>
+    <div class="tx"><div class="t">${esc(i.t)} ${s ? '' : dueChip(i)}</div>${s ? `<div class="h">${s.s === 'done' ? `${jd(s.on)}に完了（${esc(s.by)}）` : 'この人にはいらない'}</div>` : `<div class="h">${esc(i.h || '')}</div>${o.wait.length ? `<div class="h"><b>先に：</b>${o.wait.map(w => esc(w.t) + (roleOf(w) !== role ? `（${ROLE[roleOf(w)]}）` : '')).join('、')}</div>` : ''}`}
+    <div class="mini">${!s && i.m ? `<a href="#/it/${i.m}">やり方を見る</a>` : ''}${!mayMark(p, i) ? '' : s?.s === 'skip' ? `<button onclick="mark('${p.id}','${i.id}','skip')">やっぱり必要</button>` : s ? '' : `<button class="q" onclick="mark('${p.id}','${i.id}','skip')">この人にはいらない</button>`}</div></div></div>`;
+}
+const mayMark = (p, i) => roleOf(i) === 'it' ? me.it : p.can.teach;
+function mark(pid, iid, to) {
+  const p = P.find(x => x.id === pid), i = itemsOf(p).find(x => x.id === iid), now = p.st[iid]?.s || '';
+  if (!mayMark(p, i)) return toast(`ここにチェックできるのは、${ROLE[roleOf(i)]}です`);
+  if (now) to = '';
+  const wait = (i.need || []).filter(n => !p.st[n]);
+  if (to === 'done' && wait.length) return toast(`先に「${ITEMS.find(x => x.id === wait[0]).t}」を終わらせてください`);
+  if (to) p.st[iid] = { s: to, on: today(), by: me.name }; else delete p.st[iid];
+  toast(to === 'done' ? 'できました' : to ? 'この人には、いらないことにしました' : 'まだに戻しました');
+  send({ action:'mark', id:pid, item:iid, to });
+}
+function jump(id) { $('i-' + id).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+const close = () => { $('dlg').close(); };
+$('dlg').addEventListener('close', () => redraw());
+function whoOpts(f, cur) { const L = [...(staff[f] || [])]; if (cur && !L.some(x => x.k === cur.k)) L.unshift(cur); return '<option value="">まだ決まっていない</option>' + L.map(x => `<option value="${esc(x.k)}" ${cur?.k === x.k ? 'selected' : ''}>${esc(x.n)}</option>`).join(''); }
+function openAdd(pid) {
+  const old = P.find(x => x.id === pid), p = old || { nm:'', fac:me.add[0], start:today(), who:null, note:'' };
+  $('dlg').innerHTML = `<h2>${old ? '内容を直す' : '新しく入る人を足す'}</h2><form id="f"><label>名前<input name="nm" required maxlength="30" autocomplete="off" value="${esc(p.nm)}"></label><label>事業所<select name="fac">${me.add.map(d => `<option value="${d}" ${d === p.fac ? 'selected' : ''}>${FACS[d]}</option>`).join('')}</select></label><label>入職日<input name="start" type="date" required value="${p.start}"></label><label>教える人<select name="who">${whoOpts(p.fac, p.who)}</select></label><label>IT担当への伝言<textarea name="note" maxlength="200" rows="2" placeholder="例：使う共有ドライブ">${esc(p.note)}</textarea></label><p class="hint">足すと、IT担当の画面に出ます。パスワードや個人的な事情は書かないでください。</p><div class="btns"><button class="btn main">${old ? '直す' : '足す'}</button><button type="button" class="btn quiet" onclick="close_()">やめる</button></div></form>`;
+  $('dlg').showModal();
+  const f = $('f'); f.fac.onchange = () => f.who.innerHTML = whoOpts(f.fac.value, f.fac.value === p.fac ? p.who : null);
+  f.onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(f)); d.nm = d.nm.trim(); if (!d.nm) return toast('名前を入れてください');
+    const who = (staff[d.fac] || []).find(x => x.k === d.who) || (p.who?.k === d.who ? p.who : null), id = old ? old.id : newId('p');
+    if (old) Object.assign(old, d, { who }); else P.push({ id, ...d, who, st:{ tell:{ s:'done', on:today(), by:me.name } }, extra:[], can:{ teach:demo, edit:true, remove:demo } });
+    close(); location.hash = '#/check/' + id; send({ action: old ? 'edit' : 'add', id, ...d }); };
+}
+function openExtra(pid) {
+  $('dlg').innerHTML = `<h2>この人だけの項目を足す</h2><form id="f"><label>すること<input name="t" required maxlength="60" placeholder="例：鍵の受け渡し"></label><label>いつまで<input name="due" type="date" required value="${today()}"></label><div class="btns"><button class="btn main">足す</button><button type="button" class="btn quiet" onclick="close_()">やめる</button></div></form>`;
+  $('dlg').showModal();
+  $('f').onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); d.t = d.t.trim(); if (!d.t) return toast('することを入れてください'); const item = newId('x'); P.find(x => x.id === pid).extra.push({ id:item, ...d }); close(); send({ action:'extra', id:pid, item, ...d }); };
+}
+function openRemove(pid) {
+  const p = P.find(x => x.id === pid);
+  $('dlg').innerHTML = `<h2>${esc(p.nm)}さんの記録を消しますか</h2><p class="hint">チェックの記録がすべて消えます。画面からは元に戻せません。</p><div class="btns"><button class="btn danger" id="rm">消す</button><button class="btn quiet" onclick="close_()">やめる</button></div>`;
+  $('dlg').showModal();
+  $('rm').onclick = () => { P = P.filter(x => x.id !== pid); close(); location.hash = '#/check'; send({ action:'remove', id:pid }); };
+}
+const close_ = close;
+addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+render();
+</script>
+</body>
+</html>
